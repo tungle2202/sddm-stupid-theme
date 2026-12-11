@@ -1,5 +1,5 @@
 [SddmGreeterTheme]
-Name=Minimal Modern
+Name=sddm-stupid-theme
 Description=Minimal modern SDDM theme based on fallback layout
 Author=tungle2202
 License=MIT
@@ -7,6 +7,6 @@ Type=sddm-theme
 Version=1.0
 MainScript=Main.qml
 ConfigFile=theme.conf
-Theme-Id=minimal-modern
+Theme-Id=sddm-stupid-theme
 Theme-API=2.0
 QtVersion=6

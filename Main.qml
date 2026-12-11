@@ -345,15 +345,22 @@ Item {
             anchors.bottom: parent.bottom
             anchors.margins: 24
             spacing: 8
-            visible: config.showPowerButtons === undefined || config.showPowerButtons === true || config.showPowerButtons === "true"
+            visible: config.showPowerButtons !== false && config.showPowerButtons !== "false"
 
             PowerButton {
                 id: rebootButton
                 label: "Reboot"
                 fontFamily: config.uiFont || "Inter"
                 source: Qt.resolvedUrl("assets/reboot.svg")
-                visible: sddm.canReboot
-                onClicked: sddm.reboot()
+                onClicked: {
+                    if (sddm.canReboot) {
+                        sddm.reboot();
+                    } else {
+                        root.loginFailedState = false;
+                        root.statusMessage = "Reboot (preview mode)";
+                        clearFailedTimer.restart();
+                    }
+                }
                 KeyNavigation.tab: powerOffButton
                 KeyNavigation.backtab: passwordInput
             }
@@ -364,8 +371,15 @@ Item {
                 fontFamily: config.uiFont || "Inter"
                 source: Qt.resolvedUrl("assets/power.svg")
                 danger: true
-                visible: sddm.canPowerOff
-                onClicked: sddm.powerOff()
+                onClicked: {
+                    if (sddm.canPowerOff) {
+                        sddm.powerOff();
+                    } else {
+                        root.loginFailedState = false;
+                        root.statusMessage = "Power Off (preview mode)";
+                        clearFailedTimer.restart();
+                    }
+                }
                 KeyNavigation.tab: sessionSelector
                 KeyNavigation.backtab: rebootButton
             }
